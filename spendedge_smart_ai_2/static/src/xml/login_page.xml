@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="spendedge_smart_ai_2.LoginPage">
+        <div class="o_spendedge_login" style="height: 100%; width: 100%; position: relative;">
+            <!-- Login Overlay -->
+            <div id="loginOverlay" class="login-overlay" t-if="!state.isAuthenticated">
+                <div class="login-card">
+                    <div class="login-icon">
+                        <img src="https://intspendedgedev.portal.infinian.team/resources/images/SIP.svg" 
+                             alt="Spendedge AI Logo" 
+                             style="width: 70px; height: 70px; object-fit: contain;"/>
+                    </div>
+                    <h2 class="login-title">Spendedge AI</h2>
+                    <p class="login-subtitle">Sign in with your email to continue</p>
+
+                    <div class="input-group-custom">
+                        <i class="bi bi-envelope"></i>
+                        <input type="email" id="loginEmail" class="login-input" placeholder="Email address" autocomplete="off" t-model="state.email"/>
+                    </div>
+
+                    <div id="loginError" class="error-message" t-if="state.errorMessage">
+                        <i class="bi bi-exclamation-triangle-fill"></i> 
+                        <t t-esc="state.errorMessage"/>
+                    </div>
+
+                    <button id="loginBtn" class="login-button" t-on-click="handleLogin" t-att-disabled="state.loading">
+                        <span t-if="!state.loading">Sign In</span>
+                        <span t-if="state.loading">
+                            <span class="spinner-sm"></span> Signing in...
+                        </span>
+                        <i class="bi bi-arrow-right" t-if="!state.loading"></i>
+                    </button>
+
+                    <div class="login-footer">
+                        <i class="bi bi-shield-check"></i> Secure access to market intelligence
+                    </div>
+                </div>
+            </div>
+
+            <!-- Iframe View (shown when authenticated) -->
+            <div t-if="state.isAuthenticated" style="height: 100%; width: 100%; position: relative;">
+                <!-- Logout Button -->
+                <div style="position: absolute; top: 10px; right: 20px; z-index: 1000;">
+                    <button class="logout-btn" t-on-click="logout">
+                        <i class="fa fa-sign-out"></i> Logout
+                    </button>
+                </div>
+                <iframe t-ref="iframe" 
+                        t-att-src="state.url" 
+                        style="width: 100%; height: 100%; border: none;"
+                        allow="fullscreen; geolocation; microphone; camera">
+                </iframe>
+            </div>
+        </div>
+    </t>
+</templates>

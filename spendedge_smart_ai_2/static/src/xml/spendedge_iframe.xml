@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="spendedge_smart_ai_2.IframeView">
+        <div class="o_spendedge_iframe" style="height: 100%; width: 100%; position: relative;">
+            <t t-if="state.loading">
+                <div class="o_loading" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000; background: rgba(255,255,255,0.8); padding: 20px; border-radius: 10px;">
+                    <i class="fa fa-spinner fa-spin fa-3x" style="color: #2f719e;"/>
+                    <p style="margin-top: 10px;">Processing...</p>
+                </div>
+            </t>
+            <iframe t-ref="iframe" 
+                    t-att-src="state.url" 
+                    style="width: 100%; height: 100%; border: none;"
+                    allow="fullscreen; geolocation; microphone; camera">
+            </iframe>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,230 @@
+/* static/src/css/login_page.css */
+
+/* ========= LOGIN OVERLAY STYLES ========= */
+.o_spendedge_login .login-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e9eef5 100%);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.o_spendedge_login .login-overlay.hide-login {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.o_spendedge_login .login-card {
+    background: white;
+    border-radius: 32px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    width: 100%;
+    max-width: 420px;
+    padding: 48px 40px;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.o_spendedge_login .login-card:hover {
+    transform: translateY(-4px);
+}
+
+.o_spendedge_login .login-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+}
+
+.o_spendedge_login .login-icon i {
+    font-size: 36px;
+    color: white;
+}
+
+.o_spendedge_login .login-icon img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+
+.o_spendedge_login .login-title {
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #1e4b6e, #2f719e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 12px;
+}
+
+.o_spendedge_login .login-subtitle {
+    color: #6c7a8e;
+    font-size: 14px;
+    margin-bottom: 32px;
+}
+
+.o_spendedge_login .input-group-custom {
+    position: relative;
+    margin-bottom: 28px;
+    text-align: left;
+}
+
+.o_spendedge_login .input-group-custom i {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9aa9bf;
+    font-size: 18px;
+    pointer-events: none;
+}
+
+.o_spendedge_login .login-input {
+    width: 100%;
+    padding: 15px 18px 15px 52px;
+    border: 2px solid #e2e8f0;
+    border-radius: 48px;
+    font-size: 15px;
+    transition: all 0.2s;
+    background: #fefefe;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.o_spendedge_login .login-input:focus {
+    border-color: #2f719e;
+    box-shadow: 0 0 0 3px rgba(47, 113, 158, 0.15);
+}
+
+.o_spendedge_login .error-message {
+    color: #e53e3e;
+    font-size: 12px;
+    margin-top: 8px;
+    margin-left: 18px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    padding: 0;
+}
+
+.o_spendedge_login .error-message i {
+    font-size: 12px;
+}
+
+.o_spendedge_login .login-button {
+    width: 100%;
+    background: linear-gradient(98deg, #2f719e 0%, #3f8abf 100%);
+    border: none;
+    padding: 15px 24px;
+    border-radius: 48px;
+    font-weight: 600;
+    font-size: 16px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.o_spendedge_login .login-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(47, 113, 158, 0.3);
+}
+
+.o_spendedge_login .login-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.o_spendedge_login .spinner-sm {
+    width: 18px;
+    height: 18px;
+    border: 2px solid white;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    display: inline-block;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.o_spendedge_login .login-footer {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #e9edf2;
+    font-size: 12px;
+    color: #8e9aaf;
+}
+
+.o_spendedge_login .login-footer i {
+    color: #2f719e;
+}
+
+/* Logout Button */
+.o_spendedge_login .logout-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    cursor: pointer;
+    padding: 8px 16px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.o_spendedge_login .logout-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: white;
+}
+
+/* Notification styles */
+.o_spendedge_login .notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    border-left: 4px solid #3b82f6;
+    border-radius: 8px;
+    padding: 12px 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #1e293b;
+    animation: slideInRight 0.3s ease;
+    max-width: 350px;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
